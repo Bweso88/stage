@@ -99,17 +99,34 @@ a{text-decoration:none;color:inherit;}
 .empty-title{font-size:1.2rem;font-weight:700;color:#131b2e;margin-bottom:8px;}
 .empty-sub{font-size:.9rem;color:#747686;}
 
-/* VIDEO PRÉSENTATION */
-.video-section{background:#fff;border-radius:16px;border:1px solid #c4c5d7;padding:28px 32px;margin-top:24px;}
+/* VIDEO + MODES OPÉRATOIRES */
+.media-row{display:grid;grid-template-columns:1fr 340px;gap:20px;margin-top:24px;align-items:start;}
+@media(max-width:960px){.media-row{grid-template-columns:1fr;}}
+
+.video-section{background:#fff;border-radius:16px;border:1px solid #c4c5d7;padding:28px 28px;}
 .video-section-header{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
 .video-section-header .section-marker{width:4px;height:22px;background:#0037b0;border-radius:2px;display:inline-block;}
 .video-section-title{font-size:1.05rem;font-weight:800;color:#131b2e;}
 .video-section-sub{font-size:.85rem;color:#747686;margin-top:4px;}
-.video-wrap{position:relative;padding-top:40%;max-width:680px;border-radius:10px;overflow:hidden;background:#0a0f1e;}
+.video-wrap{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#0a0f1e;}
 .video-wrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
 .video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
   justify-content:center;gap:12px;color:#747686;font-size:.9rem;text-align:center;padding:20px;}
 .video-placeholder svg{opacity:.35;}
+
+/* MODES OPÉRATOIRES */
+.mo-section{background:#fff;border-radius:16px;border:1px solid #c4c5d7;padding:24px;display:flex;flex-direction:column;gap:16px;}
+.mo-header{display:flex;align-items:center;gap:10px;}
+.mo-header .section-marker{width:4px;height:22px;background:#006c4a;border-radius:2px;display:inline-block;flex-shrink:0;}
+.mo-title{font-size:1rem;font-weight:800;color:#131b2e;}
+.mo-sub{font-size:.82rem;color:#747686;margin-top:3px;}
+.mo-coming{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;padding:32px 16px;background:#f8fffe;border:1.5px dashed #a7f3d0;border-radius:10px;text-align:center;}
+.mo-coming svg{color:#006c4a;opacity:.5;}
+.mo-coming-title{font-size:.9rem;font-weight:700;color:#131b2e;}
+.mo-coming-sub{font-size:.78rem;color:#747686;line-height:1.5;}
+.mo-badge{display:inline-flex;align-items:center;gap:5px;background:#f0fdf4;border:1px solid #a7f3d0;
+  color:#006c4a;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em;}
 
 /* FEATURES SECTION */
 .features-section{background:#fff;border-radius:16px;border:1px solid #c4c5d7;padding:32px;margin-top:24px;}
@@ -218,30 +235,60 @@ footer{background:#131b2e;padding:28px 24px;margin-top:24px;border-radius:12px;}
       </div>
     </div>
 
-    <!-- VIDÉO DE PRÉSENTATION -->
-    <div class="video-section">
-      <div class="video-section-header">
-        <span class="section-marker"></span>
-        <div>
-          <div class="video-section-title">Présentation de MucoAcadémie</div>
-          <div class="video-section-sub">Découvrez la plateforme en vidéo avant de commencer vos formations.</div>
+    <!-- VIDÉO + MODES OPÉRATOIRES -->
+    <div class="media-row">
+
+      <!-- Vidéo de présentation -->
+      <div class="video-section">
+        <div class="video-section-header">
+          <span class="section-marker"></span>
+          <div>
+            <div class="video-section-title">Présentation de MucoAcadémie</div>
+            <div class="video-section-sub">Découvrez la plateforme en vidéo avant de commencer vos formations.</div>
+          </div>
+        </div>
+        <div class="video-wrap">
+          <?php if (file_exists(__DIR__ . '/videos/presentation.mp4')): ?>
+            <video controls preload="metadata" poster="<?php echo file_exists(__DIR__.'/images/poster_presentation.jpg') ? 'images/poster_presentation.jpg' : ''; ?>">
+              <source src="videos/presentation.mp4" type="video/mp4">
+              Votre navigateur ne supporte pas la lecture vidéo.
+            </video>
+          <?php else: ?>
+            <div class="video-placeholder">
+              <svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>Déposez le fichier <strong>videos/presentation.mp4</strong> sur le serveur pour afficher la vidéo.</span>
+            </div>
+          <?php endif; ?>
         </div>
       </div>
-      <div class="video-wrap">
-        <?php if (file_exists(__DIR__ . '/videos/presentation.mp4')): ?>
-          <video controls preload="metadata" poster="<?php echo file_exists(__DIR__.'/images/poster_presentation.jpg') ? 'images/poster_presentation.jpg' : ''; ?>">
-            <source src="videos/presentation.mp4" type="video/mp4">
-            Votre navigateur ne supporte pas la lecture vidéo.
-          </video>
-        <?php else: ?>
-          <div class="video-placeholder">
-            <svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/>
-            </svg>
-            <span>Déposez le fichier <strong>videos/presentation.mp4</strong> sur le serveur pour afficher la vidéo.</span>
+
+      <!-- Modes opératoires -->
+      <div class="mo-section">
+        <div class="mo-header">
+          <span class="section-marker"></span>
+          <div>
+            <div class="mo-title">Modes opératoires</div>
+            <div class="mo-sub">Téléchargez les guides par module de formation.</div>
           </div>
-        <?php endif; ?>
+        </div>
+        <div class="mo-coming">
+          <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="12" y1="18" x2="12" y2="12"/>
+            <line x1="9" y1="15" x2="15" y2="15"/>
+          </svg>
+          <div class="mo-coming-title">Bientôt disponible</div>
+          <div class="mo-coming-sub">Les modes opératoires par module seront accessibles ici pour téléchargement.</div>
+          <span class="mo-badge">
+            <svg width="10" height="10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg>
+            En cours de développement
+          </span>
+        </div>
       </div>
+
     </div>
 
     <div id="formations">
