@@ -99,6 +99,18 @@ a{text-decoration:none;color:inherit;}
 .empty-title{font-size:1.2rem;font-weight:700;color:#131b2e;margin-bottom:8px;}
 .empty-sub{font-size:.9rem;color:#747686;}
 
+/* VIDEO PRÉSENTATION */
+.video-section{background:#fff;border-radius:16px;border:1px solid #c4c5d7;padding:28px 32px;margin-top:24px;}
+.video-section-header{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.video-section-header .section-marker{width:4px;height:22px;background:#0037b0;border-radius:2px;display:inline-block;}
+.video-section-title{font-size:1.05rem;font-weight:800;color:#131b2e;}
+.video-section-sub{font-size:.85rem;color:#747686;margin-top:4px;}
+.video-wrap{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#0a0f1e;}
+.video-wrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:12px;color:#747686;font-size:.9rem;text-align:center;padding:20px;}
+.video-placeholder svg{opacity:.35;}
+
 /* FEATURES SECTION */
 .features-section{background:#fff;border-radius:16px;border:1px solid #c4c5d7;padding:32px;margin-top:24px;}
 .features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px;margin-top:20px;}
@@ -203,6 +215,32 @@ footer{background:#131b2e;padding:28px 24px;margin-top:24px;border-radius:12px;}
           <strong>100%</strong>
           <small>Gratuit &amp; accessible</small>
         </div>
+      </div>
+    </div>
+
+    <!-- VIDÉO DE PRÉSENTATION -->
+    <div class="video-section">
+      <div class="video-section-header">
+        <span class="section-marker"></span>
+        <div>
+          <div class="video-section-title">Présentation de MucoAcadémie</div>
+          <div class="video-section-sub">Découvrez la plateforme en vidéo avant de commencer vos formations.</div>
+        </div>
+      </div>
+      <div class="video-wrap">
+        <?php if (file_exists(__DIR__ . '/videos/presentation.mp4')): ?>
+          <video controls preload="metadata" poster="<?php echo file_exists(__DIR__.'/images/poster_presentation.jpg') ? 'images/poster_presentation.jpg' : ''; ?>">
+            <source src="videos/presentation.mp4" type="video/mp4">
+            Votre navigateur ne supporte pas la lecture vidéo.
+          </video>
+        <?php else: ?>
+          <div class="video-placeholder">
+            <svg width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Déposez le fichier <strong>videos/presentation.mp4</strong> sur le serveur pour afficher la vidéo.</span>
+          </div>
+        <?php endif; ?>
       </div>
     </div>
 
