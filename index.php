@@ -105,7 +105,7 @@ a{text-decoration:none;color:inherit;}
 .video-section-header .section-marker{width:4px;height:22px;background:#0037b0;border-radius:2px;display:inline-block;}
 .video-section-title{font-size:1.05rem;font-weight:800;color:#131b2e;}
 .video-section-sub{font-size:.85rem;color:#747686;margin-top:4px;}
-.video-wrap{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#0a0f1e;}
+.video-wrap{position:relative;padding-top:40%;max-width:680px;margin:0 auto;border-radius:10px;overflow:hidden;background:#0a0f1e;}
 .video-wrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
 .video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
   justify-content:center;gap:12px;color:#747686;font-size:.9rem;text-align:center;padding:20px;}
